@@ -32,12 +32,33 @@ export default function BookingPage(): JSX.Element {
             SMBLENDS Booking
           </p>
           <h1 className="mt-4 max-w-2xl text-4xl font-semibold tracking-tight text-white sm:text-5xl">
-            Choose your cut, lock in a time, and review the total.
+            Choose your cut and lock in a time.
           </h1>
           <p className="mt-4 max-w-2xl text-base leading-7 text-zinc-300">
-            Appointments are 1 hour. Standard booking runs until 9 PM, and
-            after-hours slots add $10.
+            Appointments are 1 hour.
           </p>
+          <div className="mt-5 max-w-2xl rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3 text-sm leading-6 text-zinc-300">
+            <span className="font-medium text-white">
+              Need a time after 9 PM?
+            </span>{" "}
+            Text Sanchit at{" "}
+            <a
+              className="font-medium text-white underline underline-offset-4 transition hover:text-zinc-300"
+              href="sms:+17786817694"
+            >
+              778-681-7694
+            </a>{" "}
+            or DM{" "}
+            <a
+              className="font-medium text-white underline underline-offset-4 transition hover:text-zinc-300"
+              href="https://www.instagram.com/smblends._/"
+              rel="noreferrer"
+              target="_blank"
+            >
+              @smblends._
+            </a>
+            .
+          </div>
         </div>
 
         <BookingAvailability initialDate={initialDate} />

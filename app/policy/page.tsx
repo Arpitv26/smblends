@@ -37,10 +37,10 @@ const POLICY_SECTIONS = [
     ]
   },
   {
-    title: "After-Hours",
+    title: "Times After 9 PM",
     items: [
-      "After-hours appointments are available from 9:00 PM to 12:00 AM.",
-      "After-hours appointments include a +$10 surcharge."
+      "Online booking runs until 9:00 PM.",
+      "Need a later time? Text Sanchit at 778-681-7694 or message @smblends._ directly."
     ]
   },
   {

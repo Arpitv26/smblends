@@ -36,7 +36,7 @@ A reliable, mobile-first self-serve booking website for Smblends that reduces In
   - Monday-Friday standard hours are 4:00 PM-9:00 PM
   - Saturday standard hours are 9:00 AM-9:00 PM
   - Sunday standard hours are 3:00 PM-9:00 PM
-  - After-hours slots are offered daily from 9:00 PM-12:00 AM
+  - Online booking ends at 9:00 PM every day; no after-hours slots are offered online
   - Appointment slots are 60 minutes
   - Same-day booking is allowed with no cutoff other than actual slot availability
   - Available slots are selectable
@@ -72,12 +72,13 @@ A reliable, mobile-first self-serve booking website for Smblends that reduces In
   - Cancelled bookings remain stored for history and do not block public slots
   - Past bookings remain stored for history and are not auto-deleted in MVP
 
-### 6. Policy Display and After-Hours Handling
-- The booking flow clearly shows policies for lateness, no-shows, same-day cancellations, and after-hours cuts.
+### 6. Policy Display and Times After 9 PM
+- The booking flow clearly shows policies for lateness, no-shows, and same-day cancellations.
 - Success criteria:
   - Policies are visible on booking pages
-  - 9 PM-12 AM slots are labeled as after-hours
-  - After-hours bookings add $10 to the selected base service price
+  - `/book` shows one short note near the top: need a time after 9 PM? text 778-681-7694 or DM @smblends._
+  - `/policy` explains that online booking runs until 9:00 PM and later times are arranged directly with Sanchit
+  - The calendar shows no after-hours rows, labels, or surcharge
   - The final estimated price is clear before submission
 
 ### 7. Services, Add-ons, and Pricing
@@ -92,7 +93,7 @@ A reliable, mobile-first self-serve booking website for Smblends that reduces In
 - Disabled for launch:
   - Design: +$5, re-enable later when Sanchit offers it
 - Pricing rules:
-  - After-hours surcharge: +$10
+  - No online after-hours surcharge (times after 9 PM are arranged by text/DM)
   - Taxes are not included in the displayed price
   - Payment is in person by cash or e-transfer
 
@@ -227,6 +228,6 @@ The barber / business owner managing the schedule.
 ### Quality checks
 - 5 real test bookings completed
 - core policy text visible and accurate
-- pricing and after-hours surcharge checked against `agent_docs/clientInformation.md`
+- pricing checked against `agent_docs/clientInformation.md`
 - no critical bugs in booking flow
 - barber can use admin panel without help

@@ -43,7 +43,7 @@ Smblends Booking Website is a mobile-first booking web app that replaces Instagr
 - Appointment address: do not display publicly; clients should text Sanchit at 778-681-7694 for the address
 - Standard hours: Monday-Friday 4:00 PM-9:00 PM, Saturday 9:00 AM-9:00 PM, Sunday 3:00 PM-9:00 PM
 - Appointment slot length: 60 minutes
-- After-hours: every day from 9:00 PM-12:00 AM with a +$10 surcharge
+- After 9 PM: not bookable online (as of 2026-11-22). Clients text 778-681-7694 or DM @smblends._ directly. No online after-hours surcharge.
 - Services: Haircut $20, Haircut & Beard $30
 - Active add-ons: Goatee +$5, Beard Line-up +$5, and Beard Fade +$5
 - Disabled future add-on: Design +$5
@@ -114,7 +114,19 @@ npm test
 - Public landing page was rebuilt with the provided SMBLENDS logo, real haircut photos, hero slogan, booking CTAs, hamburger admin menu, contact panel, and infinite image marquee
 - Professional GitHub README added with setup, architecture, deployment, status notes, author credit, and All Rights Reserved redistribution terms
 
-### Completed this session
+### Completed this session (2026-11-22)
+- Retired online after-hours booking at Sanchit's request. `ONLINE_BOOKING_END_MINUTES` (9 PM) in `lib/bookings/config.ts` caps slot generation in `lib/slots/get-available-slots.ts` and `lib/slots/get-weekly-availability.ts`, so no slot at or after 9 PM is offered or accepted, even though the legacy 9 PM-midnight Supabase rows still exist and are active.
+- Removed the +$10 surcharge from `calculateBookingPrice`; new bookings store `is_after_hours = false`. Legacy after-hours bookings keep their stored flag/price and still show the After-hours badge in admin and the cancel page.
+- The public weekly calendar also hides existing 9 PM+ bookings (e.g. a confirmed 2026-11-23 9:00 PM booking); Sanchit still sees them in `/admin/dashboard`.
+- `/admin/availability` hides rows starting at or after 9 PM and the heading is now "Weekly hours"; `/admin/special-dates` notes online booking still ends at 9 PM.
+- `/book` hero is shorter and has a "Need a time after 9 PM? Text Sanchit at 778-681-7694 or DM @smblends._" note with `sms:` and Instagram links. Removed the calendar's after-hours legend/labels, the selected-slot chip, the surcharge note, the draft helper sentence, and the developer-style status text in the bottom box (now a "Policies" box).
+- `/policy` "After-Hours" section replaced with "Times After 9 PM"; the policy popup got a "Need a time after 9 PM? Text Sanchit directly." line; the confirmation page and client SMS no longer mention after-hours.
+- Restored missing native binaries in `node_modules` (`@next/swc-darwin-arm64` `.node` file and `@cloudflare/workerd-darwin-arm64/bin/workerd`), which had been deleted on 2026-11-07, by copying them from their npm tarballs at the lockfile versions.
+- Verified `tsc --noEmit`, `npm run lint`, `npm run build`, local week/day APIs (last slot 8:00 PM on every day through mid-December), `POST /api/bookings` at 21:00 and 23:00 returning `409` without inserting, `/admin/availability` redirecting logged-out users, desktop and 390px mobile layouts with no horizontal overflow, and an 8 PM selection showing a $20 total.
+- The first deploy failed on an expired Wrangler login; the user ran `npx wrangler login`, then the change deployed to Cloudflare Worker version `6f180ffb-f950-46ee-a801-ea1c25e70072`.
+- Verified live: week API last row is 8:00 PM with zero 9 PM+ slots for the weeks of 2026-11-23, 2026-11-30, and 2026-12-07; live `POST /api/bookings` at 21:00 returns `409`; `/book` shows the "Need a time after 9 PM?" note; `/policy` shows "Times After 9 PM"; `/`, `/book`, `/policy`, `/admin/login` return `200`; `/admin/dashboard` redirects logged-out users.
+
+### Earlier sessions
 - Added migration `20260831190000_school_year_weekly_availability.sql` for school-year hours: Monday-Friday 4:00 PM-9:00 PM from 2026-09-09, Saturday 9:00 AM-9:00 PM, Sunday 3:00 PM-9:00 PM, after-hours 9:00 PM-midnight unchanged.
 - Preserved summer weekday 9:00 AM-9:00 PM hours on 2026-08-31, 2026-09-01, 2026-09-02, 2026-09-03, 2026-09-04, 2026-09-07, and 2026-09-08 with special_availability so already-booked morning slots before Sep 9 stay offered.
 - Did not modify the `bookings` table, so existing appointments stay stored.
@@ -289,7 +301,7 @@ npm test
 - Home page renders correctly
 - Supabase connection works from the app
 - `availability`, `blocked_dates`, and `bookings` tables exist
-- Real 60-minute weekly availability and 9 PM-midnight after-hours rows are applied in Supabase
+- Real 60-minute weekly availability rows are applied in Supabase (legacy 9 PM-midnight rows remain but the app ignores them once the 2026-11-22 change is deployed)
 - School-year weekday hours (Monday-Friday 4:00 PM-9:00 PM from 2026-09-09) are applied in live Supabase; weekdays before 2026-09-09 keep summer 9:00 AM hours
 - `/api/availability` remains compatible for valid single-date slot requests
 - `/api/availability/week` returns Monday-Sunday slot statuses from consolidated schedule queries without exposing client details
@@ -329,7 +341,7 @@ npm test
 - No-showed bookings disappear from the confirmed upcoming-bookings list after refresh
 - `/admin/no-shows` shows bookings marked `no_show`
 - Admin navigation links between Upcoming, No-shows, Availability, Special dates, and Blocked dates
-- `/admin/availability` shows standard and after-hours rows for each weekday
+- `/admin/availability` shows each weekday's schedule rows (rows starting at or after 9 PM are hidden as of the 2026-11-22 change)
 - Admin can toggle existing availability rows active/off
 - Public `/book` availability already reads the active availability rows
 - `/admin/special-dates` lets the barber add, toggle, and remove one-off date-specific availability windows
@@ -372,7 +384,7 @@ npm test
 - Browsers may still show saved login suggestions despite app-level autocomplete settings, but the app no longer injects the admin email value
 
 ### Manual setup still needed
-- None for the Goatee add-on change
+- None for the after-hours removal
 
 ## Likely First Build Order
 1. Bootstrap Next.js app
@@ -400,8 +412,8 @@ Update this file:
 - before handing work to a new Codex session
 
 ## Session Handoff Block
-**Last Updated:** 2026-10-07
-**Last Finished:** Deployed the calendar cleanup to Cloudflare Worker version `7d9433c2-8216-48e8-9a42-b2e9021ee4ea`. Weekdays begin at 4:00 PM, Sunday at 3:00 PM, Saturday at 9:00 AM, and taken slots say Booked.
+**Last Updated:** 2026-11-22
+**Last Finished:** Removed online after-hours booking (9 PM cutoff in code, no surcharge, text/DM note on `/book` and `/policy`). Deployed to Cloudflare Worker version `6f180ffb-f950-46ee-a801-ea1c25e70072` and verified live.
 **In Progress:** Nothing.
 **Needs User Action Next:** None.
 **Recommended Next Prompt:** Continue with the next requested SMBLENDS change.

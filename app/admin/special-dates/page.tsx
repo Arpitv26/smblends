@@ -145,7 +145,8 @@ export default async function AdminSpecialDatesPage(): Promise<JSX.Element> {
             </h1>
             <p className="mt-3 max-w-2xl text-sm leading-6 text-zinc-300">
               Signed in as {adminSession.email}. Add one-off hours for school
-              breaks, long weekends, or days with a different schedule.
+              breaks, long weekends, or days with a different schedule. Online
+              booking still ends at 9 PM.
             </p>
           </div>
 

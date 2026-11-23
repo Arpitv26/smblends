@@ -1,6 +1,6 @@
 import "server-only";
 
-import { AFTER_HOURS_START_MINUTES } from "@/lib/bookings/config";
+import { ONLINE_BOOKING_END_MINUTES } from "@/lib/bookings/config";
 import { createServiceRoleSupabaseClient } from "@/lib/supabase/server";
 
 export type WeeklyAvailabilityWindow = {
@@ -8,7 +8,6 @@ export type WeeklyAvailabilityWindow = {
   endTime: string;
   id: string;
   isActive: boolean;
-  isAfterHours: boolean;
   slotMinutes: number;
   startTime: string;
 };
@@ -28,17 +27,18 @@ function parseTimeToMinutes(value: string): number {
   return Number(hoursPart) * 60 + Number(minutesPart);
 }
 
+function isOnlineBookingWindow(row: AvailabilityRow): boolean {
+  return parseTimeToMinutes(row.start_time) < ONLINE_BOOKING_END_MINUTES;
+}
+
 function toWeeklyAvailabilityWindow(
   row: AvailabilityRow
 ): WeeklyAvailabilityWindow {
-  const startMinutes = parseTimeToMinutes(row.start_time);
-
   return {
     dayOfWeek: row.day_of_week,
     endTime: row.end_time,
     id: row.id,
     isActive: row.is_active,
-    isAfterHours: startMinutes >= AFTER_HOURS_START_MINUTES,
     slotMinutes: row.slot_minutes,
     startTime: row.start_time
   };
@@ -60,5 +60,7 @@ export async function getWeeklyAvailability(): Promise<
     throw new Error("Unable to load weekly availability right now.");
   }
 
-  return (data ?? []).map(toWeeklyAvailabilityWindow);
+  return (data ?? [])
+    .filter(isOnlineBookingWindow)
+    .map(toWeeklyAvailabilityWindow);
 }

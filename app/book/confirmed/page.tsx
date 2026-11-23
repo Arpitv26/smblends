@@ -34,7 +34,6 @@ function isBookingConfirmationSummary(
     (candidate.clientEmail === null || typeof candidate.clientEmail === "string") &&
     typeof candidate.clientName === "string" &&
     typeof candidate.clientPhone === "string" &&
-    typeof candidate.isAfterHours === "boolean" &&
     typeof candidate.priceCharged === "number" &&
     SERVICE_TYPES.includes(candidate.serviceType as (typeof SERVICE_TYPES)[number]) &&
     typeof candidate.timeSlot === "string"
@@ -174,11 +173,6 @@ export default function BookingConfirmedPage(): JSX.Element {
                     <p className="mt-1 text-base font-medium text-white">
                       {formatTimeSlot(confirmation.timeSlot)}
                     </p>
-                    {confirmation.isAfterHours ? (
-                      <span className="mt-3 inline-flex rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-xs uppercase tracking-[0.16em] text-zinc-300">
-                        After-hours
-                      </span>
-                    ) : null}
                   </div>
                 </div>
                 <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4">

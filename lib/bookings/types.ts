@@ -10,7 +10,6 @@ export type BookingConfirmationSummary = {
   clientEmail: string | null;
   clientName: string;
   clientPhone: string;
-  isAfterHours: boolean;
   priceCharged: number;
   serviceType: ServiceType;
   timeSlot: string;

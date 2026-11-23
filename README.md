@@ -14,8 +14,8 @@ Live site: [https://smblends.ca](https://smblends.ca)
 - Lets clients choose an appointment from a responsive Monday-Sunday calendar, then select a service and add-ons.
 - Shows open one-hour slots, labels taken times as Booked, and leaves hours outside that day's schedule off the calendar.
 - Generates real availability from Supabase weekly schedule rows, special dates, blocked dates, and confirmed bookings.
-- Supports standard and after-hours appointments.
-- Calculates prices on the server, including add-ons and after-hours surcharge.
+- Ends online booking at 9:00 PM; clients text or DM Sanchit for later times.
+- Calculates prices on the server, including add-ons.
 - Prevents double-booking with both server-side slot checks and a database unique index.
 - Saves bookings in Supabase with status history.
 - Sends client booking/cancellation texts through Twilio and barber alerts through Resend.
@@ -32,8 +32,7 @@ Live site: [https://smblends.ca](https://smblends.ca)
 - Monday-Friday: 4:00 PM-9:00 PM
 - Saturday: 9:00 AM-9:00 PM
 - Sunday: 3:00 PM-9:00 PM
-- After-hours: 9:00 PM-12:00 AM daily
-- After-hours surcharge: `$10`
+- Online booking ends at 9:00 PM (`ONLINE_BOOKING_END_MINUTES` in `lib/bookings/config.ts`); times after 9 PM are arranged by text/DM and are not bookable online
 - Services:
   - Haircut: `$20`
   - Haircut & Beard: `$30`

@@ -154,7 +154,7 @@ Whenever setup leaves the terminal and goes into a dashboard or website:
 - `is_active`
 - `created_at`
 - Real Smblends rows should use 60-minute slots.
-- After-hours rows should run from `21:00:00` to `00:00:00`.
+- Legacy after-hours rows (`21:00:00` to `00:00:00`) still exist in Supabase but are ignored: the app caps public slots at 9 PM and hides rows starting at or after 9 PM from `/admin/availability`.
 
 ### `blocked_dates`
 - `id`
@@ -184,7 +184,7 @@ Whenever setup leaves the terminal and goes into a dashboard or website:
 - `client_email` (should be nullable/optional for the public MVP)
 - `service_type`
 - `add_ons` or equivalent structured add-on storage
-- `is_after_hours`
+- `is_after_hours` (legacy; new online bookings always store `false`)
 - `price_charged`
 - `status`
 - `notes`
@@ -208,17 +208,15 @@ Current schema note: migration `20260430090000_real_smblends_booking_rules.sql` 
 ```ts
 export type AvailableSlot = {
   value: string;           // e.g. "20:00:00"
-  label: string;           // e.g. "9:00 PM"
-  isAfterHours: boolean;   // true if 9 PM or later
+  label: string;           // e.g. "8:00 PM"
 };
 
 export async function getAvailableSlots(date: string): Promise<AvailableSlot[]> {
   // 1. Read weekly availability for this weekday
   // 2. Stop if the date is blocked
   // 3. Read confirmed bookings for that date
-  // 4. Generate 60-minute slots
+  // 4. Generate 60-minute slots that end by 9 PM
   // 5. Remove already-booked slots
-  // 6. Mark 9 PM+ as after-hours
   return [];
 }
 ```
@@ -281,6 +279,10 @@ npm run preview
 npm run deploy
 npm run upload
 ```
+
+Deployment troubleshooting:
+- `Failed to fetch auth token: 400` or "set a CLOUDFLARE_API_TOKEN" means the Wrangler login expired. The user runs `npx wrangler login` in their own terminal, then `npm run deploy`.
+- `Failed to load SWC binary for darwin/arm64` or a workerd "platform-specific binary" error means a large native file was deleted from `node_modules` (this happened on 2026-11-07). Restore it from the npm tarball at the installed version, e.g. `npm pack @next/swc-darwin-arm64@<version>` or `npm pack @cloudflare/workerd-darwin-arm64@<version>`, extract it, and copy `next-swc.darwin-arm64.node` / `bin/workerd` back into the package folder. `npm install --no-save` alone did not restore the file.
 
 ## Tooling Behavior for Codex
 - Read `AGENTS.md` first.

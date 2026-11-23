@@ -79,7 +79,6 @@ export async function createBooking(
 
   const priceCharged = calculateBookingPrice({
     addOns: bookingDraft.addOns,
-    isAfterHours: requestedSlot.isAfterHours,
     serviceType: bookingDraft.serviceType
   });
 
@@ -90,7 +89,7 @@ export async function createBooking(
     client_email: normalizeOptionalText(bookingDraft.clientEmail),
     client_name: bookingDraft.clientName.trim(),
     client_phone: bookingDraft.clientPhone.trim(),
-    is_after_hours: requestedSlot.isAfterHours,
+    is_after_hours: false,
     notes: normalizeOptionalText(bookingDraft.notes),
     price_charged: priceCharged,
     service_type: bookingDraft.serviceType,
@@ -131,7 +130,6 @@ export async function createBooking(
       clientEmail: insertPayload.client_email,
       clientName: insertPayload.client_name,
       clientPhone: insertPayload.client_phone,
-      isAfterHours: requestedSlot.isAfterHours,
       priceCharged,
       serviceType: bookingDraft.serviceType,
       timeSlot: bookingDraft.timeSlot
@@ -143,7 +141,6 @@ export async function createBooking(
       clientEmail: insertPayload.client_email,
       clientName: insertPayload.client_name,
       clientPhone: insertPayload.client_phone,
-      isAfterHours: requestedSlot.isAfterHours,
       notes: insertPayload.notes,
       priceCharged,
       serviceType: bookingDraft.serviceType,

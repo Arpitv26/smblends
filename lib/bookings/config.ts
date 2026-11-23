@@ -15,7 +15,6 @@ export type AddOnType = (typeof STORED_ADD_ON_TYPES)[number];
 
 export type PriceInput = {
   addOns: AddOnType[];
-  isAfterHours: boolean;
   serviceType: ServiceType;
 };
 
@@ -31,15 +30,13 @@ export const ADD_ON_PRICES: Record<AddOnType, number> = {
   "Beard Fade / Line-up": 10
 };
 
-export const AFTER_HOURS_SURCHARGE = 10;
-
-export const AFTER_HOURS_START_MINUTES = 21 * 60;
+// Online appointments must end by 9 PM. Later times are arranged by text/DM.
+export const ONLINE_BOOKING_END_MINUTES = 21 * 60;
 
 export const APPOINTMENT_SLOT_MINUTES = 60;
 
 export function calculateBookingPrice({
   addOns,
-  isAfterHours,
   serviceType
 }: PriceInput): number {
   const addOnTotal = addOns.reduce(
@@ -47,11 +44,7 @@ export function calculateBookingPrice({
     0
   );
 
-  return (
-    SERVICE_PRICES[serviceType] +
-    addOnTotal +
-    (isAfterHours ? AFTER_HOURS_SURCHARGE : 0)
-  );
+  return SERVICE_PRICES[serviceType] + addOnTotal;
 }
 
 export function formatPrice(price: number): string {

@@ -1,6 +1,6 @@
 import "server-only";
 
-import { AFTER_HOURS_START_MINUTES } from "@/lib/bookings/config";
+import { ONLINE_BOOKING_END_MINUTES } from "@/lib/bookings/config";
 import { createServiceRoleSupabaseClient } from "@/lib/supabase/server";
 import type {
   AvailableSlot,
@@ -94,11 +94,8 @@ function formatSlotLabel(minutes: number): string {
 }
 
 function toAvailableSlot(value: string): AvailableSlot {
-  const minutes = parseTimeToMinutes(value);
-
   return {
-    isAfterHours: minutes >= AFTER_HOURS_START_MINUTES,
-    label: formatSlotLabel(minutes),
+    label: formatSlotLabel(parseTimeToMinutes(value)),
     value
   };
 }
@@ -106,8 +103,10 @@ function toAvailableSlot(value: string): AvailableSlot {
 function buildSlotsForWindow(window: ScheduleWindow): AvailableSlot[] {
   const startMinutes = parseTimeToMinutes(window.start_time);
   const rawEndMinutes = parseTimeToMinutes(window.end_time);
-  const endMinutes =
-    rawEndMinutes <= startMinutes ? rawEndMinutes + 24 * 60 : rawEndMinutes;
+  const endMinutes = Math.min(
+    rawEndMinutes <= startMinutes ? rawEndMinutes + 24 * 60 : rawEndMinutes,
+    ONLINE_BOOKING_END_MINUTES
+  );
   const slots: AvailableSlot[] = [];
 
   for (
@@ -116,7 +115,6 @@ function buildSlotsForWindow(window: ScheduleWindow): AvailableSlot[] {
     currentMinutes += window.slot_minutes
   ) {
     slots.push({
-      isAfterHours: currentMinutes >= AFTER_HOURS_START_MINUTES,
       label: formatSlotLabel(currentMinutes),
       value: formatMinutesAsTime(currentMinutes)
     });
@@ -285,6 +283,12 @@ export async function getWeeklyAvailability(
     }
 
     for (const booking of bookingsByDate.get(date) ?? []) {
+      if (
+        parseTimeToMinutes(booking.time_slot) >= ONLINE_BOOKING_END_MINUTES
+      ) {
+        continue;
+      }
+
       globalTimeSlots.set(
         booking.time_slot,
         toAvailableSlot(booking.time_slot)

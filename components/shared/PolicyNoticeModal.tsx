@@ -12,7 +12,8 @@ const POLICY_ITEMS = [
   "Pay by cash or e-transfer before or after the haircut.",
   "20 minutes late: $5 fee.",
   "30 minutes late: appointment is marked as no-show.",
-  "No-shows and same-day cancellations: $10 fee on the next cut."
+  "No-shows and same-day cancellations: $10 fee on the next cut.",
+  "Need a time after 9 PM? Text Sanchit directly."
 ] as const;
 
 export function PolicyNoticeModal(): JSX.Element | null {

@@ -14,7 +14,6 @@ export type BookingNotificationDetails = {
   clientEmail: string | null;
   clientName: string;
   clientPhone: string;
-  isAfterHours: boolean;
   notes: string | null;
   priceCharged: number;
   serviceType: ServiceType;
@@ -34,7 +33,7 @@ type BookingSummaryDetails = {
   clientEmail: string | null;
   clientName: string;
   clientPhone: string;
-  isAfterHours: boolean;
+  isAfterHours?: boolean;
   notes?: string | null;
   priceCharged: number;
   serviceType: ServiceType;
@@ -203,12 +202,11 @@ function buildClientBookingSmsMessages(
   const formattedDate = formatSmsDate(booking.bookingDate);
   const formattedTime = formatTimeSlot(booking.timeSlot);
   const cancelUrl = buildCancelUrl(siteOrigin, booking.cancelToken);
-  const afterHours = booking.isAfterHours ? " (after-hours)" : "";
 
   return [
     [
       "SMBLENDS confirmed.",
-      `${formattedDate} at ${formattedTime}${afterHours}.`,
+      `${formattedDate} at ${formattedTime}.`,
       `${booking.serviceType}. Total ${formatPrice(booking.priceCharged)}.`,
       "Address: text 778-681-7694."
     ].join("\n"),

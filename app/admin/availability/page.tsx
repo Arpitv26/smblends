@@ -39,10 +39,6 @@ function formatAvailabilityTime(time: string): string {
   return `${hour12}:${String(minutes).padStart(2, "0")} ${meridiem}`;
 }
 
-function getWindowLabel(window: WeeklyAvailabilityWindow): string {
-  return window.isAfterHours ? "After-hours" : "Standard";
-}
-
 function groupAvailabilityByDay(
   windows: WeeklyAvailabilityWindow[]
 ): Array<{
@@ -73,7 +69,8 @@ export default async function AdminAvailabilityPage(): Promise<JSX.Element> {
             </h1>
             <p className="mt-3 max-w-2xl text-sm leading-6 text-zinc-300">
               Signed in as {adminSession.email}. Turn regular schedule blocks
-              on or off. Public booking slots update from these rows.
+              on or off. Public booking slots update from these rows. Online
+              booking ends at 9 PM; clients text or DM you for later times.
             </p>
           </div>
 
@@ -89,7 +86,7 @@ export default async function AdminAvailabilityPage(): Promise<JSX.Element> {
                 Regular schedule
               </p>
               <h2 className="mt-2 text-2xl font-semibold text-white">
-                Standard and after-hours blocks
+                Weekly hours
               </h2>
             </div>
             <p className="text-sm text-zinc-400">Times use Vancouver time.</p>
@@ -113,21 +110,10 @@ export default async function AdminAvailabilityPage(): Promise<JSX.Element> {
                         key={window.id}
                       >
                         <div>
-                          <div className="flex flex-wrap items-center gap-2">
-                            <p className="text-base font-medium text-zinc-100">
-                              {formatAvailabilityTime(window.startTime)}-
-                              {formatAvailabilityTime(window.endTime)}
-                            </p>
-                            <span
-                              className={`rounded-full border px-3 py-1 text-xs uppercase tracking-[0.18em] ${
-                                window.isAfterHours
-                                  ? "border-white/10 bg-white/[0.04] text-zinc-300"
-                                  : "border-white/10 bg-white/[0.04] text-zinc-300"
-                              }`}
-                            >
-                              {getWindowLabel(window)}
-                            </span>
-                          </div>
+                          <p className="text-base font-medium text-zinc-100">
+                            {formatAvailabilityTime(window.startTime)}-
+                            {formatAvailabilityTime(window.endTime)}
+                          </p>
                           <p className="mt-2 text-sm text-zinc-400">
                             {window.slotMinutes}-minute appointment slots
                           </p>

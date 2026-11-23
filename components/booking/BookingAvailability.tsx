@@ -6,7 +6,6 @@ import { useRouter } from "next/navigation";
 import {
   ADD_ON_PRICES,
   ADD_ON_TYPES,
-  AFTER_HOURS_SURCHARGE,
   calculateBookingPrice,
   formatPrice,
   SERVICE_PRICES,
@@ -100,7 +99,6 @@ function isWeeklySlot(value: unknown): value is WeeklySlot {
   return (
     typeof candidate.value === "string" &&
     typeof candidate.label === "string" &&
-    typeof candidate.isAfterHours === "boolean" &&
     (candidate.status === "available" ||
       candidate.status === "booked" ||
       candidate.status === "unavailable")
@@ -147,8 +145,7 @@ function isWeeklyAvailability(value: unknown): value is WeeklyAvailability {
 
       return (
         typeof timeSlot.value === "string" &&
-        typeof timeSlot.label === "string" &&
-        typeof timeSlot.isAfterHours === "boolean"
+        typeof timeSlot.label === "string"
       );
     })
   );
@@ -185,7 +182,6 @@ function isConfirmedBooking(
     (candidate.clientEmail === null || typeof candidate.clientEmail === "string") &&
     typeof candidate.clientName === "string" &&
     typeof candidate.clientPhone === "string" &&
-    typeof candidate.isAfterHours === "boolean" &&
     typeof candidate.priceCharged === "number" &&
     SERVICE_TYPES.includes(candidate.serviceType as ServiceType) &&
     typeof candidate.timeSlot === "string"
@@ -341,7 +337,6 @@ export function BookingAvailability({
   const estimatedPrice = selectedSlot
     ? calculateBookingPrice({
         addOns: formValues.addOns,
-        isAfterHours: selectedSlot.isAfterHours,
         serviceType: formValues.serviceType
       })
     : null;
@@ -643,24 +638,19 @@ export function BookingAvailability({
         </div>
 
         <div className="mt-6 rounded-[1.5rem] border border-white/10 bg-zinc-950/70 p-4">
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <div className="flex flex-wrap items-center gap-3 text-xs text-zinc-400">
-              <span className="inline-flex items-center gap-2">
-                <span className="size-3 rounded-sm bg-white" />
-                Available
-              </span>
-              <span className="inline-flex items-center gap-2">
-                <span className="size-3 rounded-sm bg-zinc-600" />
-                Booked
-              </span>
-              <span className="inline-flex items-center gap-2">
-                <span className="size-3 rounded-sm border border-white/10 bg-white/[0.03]" />
-                Unavailable
-              </span>
-            </div>
-            <p className="text-xs uppercase tracking-[0.18em] text-zinc-400">
-              After-hours start at 9 PM (+$10)
-            </p>
+          <div className="flex flex-wrap items-center gap-3 text-xs text-zinc-400">
+            <span className="inline-flex items-center gap-2">
+              <span className="size-3 rounded-sm bg-white" />
+              Available
+            </span>
+            <span className="inline-flex items-center gap-2">
+              <span className="size-3 rounded-sm bg-zinc-600" />
+              Booked
+            </span>
+            <span className="inline-flex items-center gap-2">
+              <span className="size-3 rounded-sm border border-white/10 bg-white/[0.03]" />
+              Unavailable
+            </span>
           </div>
 
           {availability.errorMessage ? (
@@ -725,11 +715,6 @@ export function BookingAvailability({
                           <span className="text-sm font-medium text-zinc-200">
                             {timeSlot.label}
                           </span>
-                          {timeSlot.isAfterHours ? (
-                            <span className="mt-1 text-[0.65rem] uppercase tracking-[0.14em] text-zinc-500">
-                              After-hours
-                            </span>
-                          ) : null}
                         </div>
                         {weeklyAvailability.days.map((day) => {
                           const slot = day.slots.find(
@@ -859,15 +844,8 @@ export function BookingAvailability({
                                 }
                                 type="button"
                               >
-                                <span>
-                                  <span className="block font-medium">
-                                    {slot.label}
-                                  </span>
-                                  {slot.isAfterHours ? (
-                                    <span className="mt-1 block text-xs opacity-70">
-                                      After-hours +$10
-                                    </span>
-                                  ) : null}
+                                <span className="font-medium">
+                                  {slot.label}
                                 </span>
                                 <span className="text-xs uppercase tracking-[0.14em]">
                                   {slot.status === "available"
@@ -910,14 +888,9 @@ export function BookingAvailability({
           </p>
           <h3 className="mt-2 text-xl font-semibold text-white">
             {selectedSlot
-              ? "Your appointment draft is ready."
-              : "Choose a time slot to continue."}
+              ? "Add your details to finish booking."
+              : "Choose a time to continue."}
           </h3>
-          {selectedSlot ? (
-            <p className="mt-2 text-sm leading-6 text-zinc-300">
-              Fill in the client details below and review the estimated total.
-            </p>
-          ) : null}
         </div>
 
         <div className="mt-4 rounded-[1.5rem] border border-white/10 bg-zinc-950/70 p-4">
@@ -929,16 +902,9 @@ export function BookingAvailability({
               <p className="text-base font-medium text-white">
                 {formatSelectedDate(selectedDate)}
               </p>
-              <div className="flex items-center gap-2">
-                <span className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-sm text-zinc-100">
-                  {selectedSlot.label}
-                </span>
-                {selectedSlot.isAfterHours ? (
-                  <span className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-xs uppercase tracking-[0.18em] text-zinc-300">
-                    After-hours
-                  </span>
-                ) : null}
-              </div>
+              <span className="inline-flex rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-sm text-zinc-100">
+                {selectedSlot.label}
+              </span>
             </div>
           ) : (
             <p className="mt-3 text-sm leading-6 text-zinc-400">
@@ -1128,12 +1094,6 @@ export function BookingAvailability({
                 {estimatedPrice === null ? "--" : formatPrice(estimatedPrice)}
               </p>
             </div>
-            {selectedSlot?.isAfterHours ? (
-              <p className="mt-3 text-sm text-zinc-300">
-                Includes the +{formatPrice(AFTER_HOURS_SURCHARGE)} after-hours
-                fee.
-              </p>
-            ) : null}
           </div>
 
           {submission.status === "error" ? (
@@ -1170,21 +1130,8 @@ export function BookingAvailability({
         </form>
 
         <div className="mt-4 rounded-[1.5rem] border border-white/10 bg-white/[0.03] p-4">
-          <p className="text-sm font-medium text-white">
-            {isBookingConfirmed
-              ? "Your booking has been saved."
-              : selectedSlot && isDraftReady
-                ? "This booking is ready to submit."
-              : "Select a slot and fill the required fields to continue."}
-          </p>
-          <p className="mt-2 text-sm leading-6 text-zinc-400">
-            {isBookingConfirmed
-              ? "Keep this screen for your records. Your confirmation text includes a private cancellation link."
-              : selectedSlot
-                ? "The site will recheck availability before saving to prevent double-booking."
-                : "Select a slot first, then fill the form to preview the complete booking flow."}
-          </p>
-          <div className="mt-4 border-t border-white/10 pt-4 text-sm leading-6 text-zinc-400">
+          <p className="text-sm font-medium text-white">Policies</p>
+          <div className="mt-3 text-sm leading-6 text-zinc-400">
             <p>20 minutes late: $5 fee.</p>
             <p>30 minutes late: marked as no-show.</p>
             <p>Same-day cancellation or no-show: $10 fee on next cut.</p>

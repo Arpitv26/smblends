@@ -33,16 +33,12 @@ Weekdays before September 9, 2026 keep the summer 9:00 AM – 9:00 PM window.
 - **Same-Day Booking:** Enabled
 - **Same-Day Cutoff:** No cutoff (clients can book anytime before slot availability)
 
-### After-Hours
+### After 9 PM
 
-- **After-Hours Offered:** Yes
-- **After-Hours Time Slots (All Days):**
-  - 9:00 PM – 10:00 PM
-  - 10:00 PM – 11:00 PM
-  - 11:00 PM – 12:00 AM
-
-- **After-Hours Pricing Rule:**
-  - +$10 added to base service price
+- **Bookable online:** No. Online booking ends at 9:00 PM every day.
+- **How clients get a later time:** Text Sanchit at 778-681-7694 or DM @smblends._ directly.
+- **Website copy:** "Need a time after 9 PM? Text Sanchit at 778-681-7694 or DM @smblends._."
+- Do not show after-hours slots, labels, or a surcharge on the website.
 
 ### Breaks & Time Off
 
@@ -64,13 +60,6 @@ Weekdays before September 9, 2026 keep the summer 9:00 AM – 9:00 PM window.
 - **Beard Line-up:** +$5
 - **Beard Fade:** +$5
 - **Design:** Not currently offered. Keep disabled until Sanchit is ready to offer it.
-
-### After-Hours Pricing (Auto Calculated)
-
-- **Haircut (After Hours):** $30  
-- **Haircut & Beard (After Hours):** $40  
-
-> Rule: `after_hours_price = base_price + 10`
 
 ### Taxes
 

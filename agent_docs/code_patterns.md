@@ -104,7 +104,7 @@ Always enforce these rules:
 3. Confirmed bookings remove matching slots.
 4. A DB partial unique index prevents duplicate active bookings for the same date/time.
 5. API errors remain user-friendly.
-6. Any slot at or after 9 PM is marked after-hours.
+6. Public slots must end by 9 PM (`ONLINE_BOOKING_END_MINUTES`). Slots at or after 9 PM are never offered or accepted, even if Supabase availability or special-date rows extend later. Clients text/DM Sanchit for later times.
 7. Same-day bookings are allowed with no cutoff, as long as the slot is still available.
 8. Store the price charged from server-side pricing logic, not from a client-submitted price.
 9. Cancelled and no-show bookings stay stored for history, but only `confirmed` bookings should block public slots or database inserts.
@@ -114,9 +114,9 @@ Always enforce these rules:
   - Monday-Friday: 4:00 PM-9:00 PM
   - Saturday: 9:00 AM-9:00 PM
   - Sunday: 3:00 PM-9:00 PM
-- After-hours:
-  - Every day: 9:00 PM-12:00 AM
-  - Surcharge: +$10
+- After 9 PM:
+  - Not bookable online; clients text 778-681-7694 or DM @smblends._
+  - No online surcharge; legacy bookings keep their stored `is_after_hours` flag and price
 - Slot length:
   - 60 minutes
 - Services:
@@ -155,7 +155,7 @@ Always enforce these rules:
 - fast booking flow
 - clear policies before submission
 - large tap targets
-- visible after-hours labeling
+- one short "need a time after 9 PM? text/DM Sanchit" note near the top of `/book`; no after-hours labels in the calendar
 - no clutter
 
 ### Form rules

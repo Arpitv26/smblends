@@ -1,6 +1,6 @@
 import "server-only";
 
-import { AFTER_HOURS_START_MINUTES } from "@/lib/bookings/config";
+import { ONLINE_BOOKING_END_MINUTES } from "@/lib/bookings/config";
 import { createServiceRoleSupabaseClient } from "@/lib/supabase/server";
 import type { AvailableSlot } from "@/lib/slots/types";
 import {
@@ -99,8 +99,10 @@ function buildSlotsForWindow(
 ): AvailableSlot[] {
   const startMinutes = parseTimeToMinutes(startTime);
   const rawEndMinutes = parseTimeToMinutes(endTime);
-  const endMinutes =
-    rawEndMinutes <= startMinutes ? rawEndMinutes + 24 * 60 : rawEndMinutes;
+  const endMinutes = Math.min(
+    rawEndMinutes <= startMinutes ? rawEndMinutes + 24 * 60 : rawEndMinutes,
+    ONLINE_BOOKING_END_MINUTES
+  );
   const slots: AvailableSlot[] = [];
 
   for (
@@ -118,7 +120,6 @@ function buildSlotsForWindow(
     }
 
     slots.push({
-      isAfterHours: currentMinutes >= AFTER_HOURS_START_MINUTES,
       label: formatSlotLabel(currentMinutes),
       value
     });

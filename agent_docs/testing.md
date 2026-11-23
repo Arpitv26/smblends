@@ -38,14 +38,15 @@ If `npm test` is not set up yet, say so clearly and propose the smallest useful 
 - Monday-Friday hours before 4:00 PM are omitted, so weekday lists start at 4:00 PM
 - Saturday appointments begin at 9:00 AM
 - Sunday hours before 3:00 PM are omitted, so Sunday lists start at 3:00 PM
-- Weekdays before 2026-09-09 still offer summer 9:00 AM-9:00 PM hours plus after-hours
-- after-hours slots from 9:00 PM-12:00 AM are labeled
+- Weekdays before 2026-09-09 still offer summer 9:00 AM-9:00 PM hours
+- every day's last slot is 8:00 PM; no 9 PM, 10 PM, or 11 PM rows appear, even when a booking exists at those times
+- the top of `/book` shows the "Need a time after 9 PM?" text/DM note with working `sms:` and Instagram links
 - same-day booking is available when slots remain
 - service selection shows Haircut and Haircut & Beard
 - add-ons show Goatee, Beard Line-up, and Beard Fade separately at +$5 each
 - selecting all three add-ons adds $15 total
 - Design add-on is not visible and is rejected by the booking API while Sanchit does not offer it
-- price preview matches service + add-ons + after-hours surcharge
+- price preview matches service + add-ons
 - form validation works
 - submit button behavior is clear
 
@@ -57,7 +58,7 @@ If `npm test` is not set up yet, say so clearly and propose the smallest useful 
 - duplicate booking fails safely
 - a stale selected slot refreshes to booked/unavailable after a `409`
 - server calculates `price_charged`; it does not trust a client-submitted price
-- server marks 9:00 PM and later slots as after-hours
+- `POST /api/bookings` for `21:00:00` or later returns `409` without creating a booking
 - server returns useful JSON errors
 - a date with special availability uses the special windows instead of weekly availability
 - a date without special availability still uses weekly availability
@@ -102,10 +103,10 @@ If `npm test` is not set up yet, say so clearly and propose the smallest useful 
 
 ### Real booking tests before launch
 - complete 5 real test bookings
-- test at least one after-hours slot
+- test the last bookable slot of the day (8:00 PM)
 - test both base services
 - test each add-on
-- test price calculation for a standard slot and an after-hours slot
+- test price calculation for a standard slot
 - test one blocked date
 - test one duplicate booking attempt
 - test one admin login session
