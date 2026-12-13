@@ -177,8 +177,9 @@ Load only what is needed for the current task:
 - Do NOT require code edits for the barber to use admin features.
 
 ## Current State (Update This Every Session)
-**Last Updated:** 2026-11-22
-**Completed This Session:** Removed online after-hours booking. Public slots now end by 9 PM (`ONLINE_BOOKING_END_MINUTES`), the +$10 surcharge is gone, and `/book`, `/policy`, and the policy popup tell clients to text 778-681-7694 or DM @smblends._ for later times. Extra `/book` helper text was trimmed. Verified locally with lint, build, API checks, and desktop/mobile screenshots. Also restored deleted native binaries in `node_modules` (Next SWC and workerd).
+**Last Updated:** 2026-12-13
+**Completed This Session:** Added winter break hours: 11:00 AM-9:00 PM for every non-Sunday from 2026-12-18 through 2027-01-02, as `Winter break hours` special_availability rows (migration `20261213150000_winter_break_hours.sql`, already applied to live Supabase). Sundays keep 3:00 PM-9:00 PM. Regular hours resume 2027-01-04. Verified on the live week API.
+**Previous Session (2026-11-22):** Removed online after-hours booking. Public slots now end by 9 PM (`ONLINE_BOOKING_END_MINUTES`), the +$10 surcharge is gone, and `/book`, `/policy`, and the policy popup tell clients to text 778-681-7694 or DM @smblends._ for later times. Extra `/book` helper text was trimmed. Verified locally with lint, build, API checks, and desktop/mobile screenshots. Also restored deleted native binaries in `node_modules` (Next SWC and workerd).
 **Currently Working:** Phase 1 and Phase 2 remain complete. Production uses the weekly booking calendar, Twilio SMS for clients, Resend email for Sanchit, and separate Goatee, Beard Line-up, and Beard Fade add-ons at +$5 each.
 **Currently Working Well:** Deployed to Cloudflare Worker version `6f180ffb-f950-46ee-a801-ea1c25e70072`. Live `https://smblends.ca/book` ends every day at the 8:00 PM slot, shows the text/DM note, and rejects 9 PM+ booking attempts with `409`. `/policy` shows "Times After 9 PM".
 **Unfinished Work:** No automated test suite exists beyond lint/build/manual smoke checks.
@@ -187,4 +188,4 @@ Load only what is needed for the current task:
 **Next Recommended Task:** Continue with the next requested SMBLENDS change.
 
 ## Next session prompt
- Read `AGENTS.md`, `agent_docs/project_brief.md`, and `agent_docs/clientInformation.md` first. School-year weekday hours are 4:00 PM-9:00 PM from 2026-09-09. Saturday is 9:00 AM-9:00 PM and Sunday is 3:00 PM-9:00 PM. Online booking ends at 9 PM; clients text/DM Sanchit for later times. Continue with the next requested change.
+ Read `AGENTS.md`, `agent_docs/project_brief.md`, and `agent_docs/clientInformation.md` first. School-year weekday hours are 4:00 PM-9:00 PM from 2026-09-09. Saturday is 9:00 AM-9:00 PM and Sunday is 3:00 PM-9:00 PM. Winter break (2026-12-18 to 2027-01-02) is 11:00 AM-9:00 PM Monday-Saturday via special dates. Online booking ends at 9 PM; clients text/DM Sanchit for later times. Continue with the next requested change.

@@ -114,7 +114,13 @@ npm test
 - Public landing page was rebuilt with the provided SMBLENDS logo, real haircut photos, hero slogan, booking CTAs, hamburger admin menu, contact panel, and infinite image marquee
 - Professional GitHub README added with setup, architecture, deployment, status notes, author credit, and All Rights Reserved redistribution terms
 
-### Completed this session (2026-11-22)
+### Completed this session (2026-12-13)
+- Added winter break hours: 11:00 AM-9:00 PM for every non-Sunday from 2026-12-18 through 2027-01-02 (14 dates, including Saturdays, Dec 24/25/31, and Jan 1). Sundays Dec 20, Dec 27, and Jan 3 keep the regular 3:00 PM-9:00 PM weekly hours.
+- Implemented as `special_availability` rows labelled `Winter break hours`, recorded in migration `20261213150000_winter_break_hours.sql` and inserted into live Supabase through the REST API with the service role key. No code change or deploy was needed. Sanchit can toggle or remove any of these dates in `/admin/special-dates`.
+- Weekly `availability` rows, the existing Sat 2026-12-12 special row, blocked 2026-12-11, and bookings were not modified. The one confirmed booking in range (2026-12-18 4:00 PM) still shows as Booked.
+- Verified the live week API: Dec 18-Jan 2 non-Sundays run 11:00 AM-8:00 PM slots, Sundays 3:00 PM-8:00 PM, Dec 14-17 stay 4:00 PM, and the week of Jan 4 returns to 4:00 PM weekdays / 9:00 AM Saturday.
+
+### Completed session (2026-11-22)
 - Retired online after-hours booking at Sanchit's request. `ONLINE_BOOKING_END_MINUTES` (9 PM) in `lib/bookings/config.ts` caps slot generation in `lib/slots/get-available-slots.ts` and `lib/slots/get-weekly-availability.ts`, so no slot at or after 9 PM is offered or accepted, even though the legacy 9 PM-midnight Supabase rows still exist and are active.
 - Removed the +$10 surcharge from `calculateBookingPrice`; new bookings store `is_after_hours = false`. Legacy after-hours bookings keep their stored flag/price and still show the After-hours badge in admin and the cancel page.
 - The public weekly calendar also hides existing 9 PM+ bookings (e.g. a confirmed 2026-11-23 9:00 PM booking); Sanchit still sees them in `/admin/dashboard`.
@@ -412,8 +418,8 @@ Update this file:
 - before handing work to a new Codex session
 
 ## Session Handoff Block
-**Last Updated:** 2026-11-22
-**Last Finished:** Removed online after-hours booking (9 PM cutoff in code, no surcharge, text/DM note on `/book` and `/policy`). Deployed to Cloudflare Worker version `6f180ffb-f950-46ee-a801-ea1c25e70072` and verified live.
+**Last Updated:** 2026-12-13
+**Last Finished:** Added winter break hours (11:00 AM-9:00 PM Mon-Sat, 2026-12-18 to 2027-01-02; Sundays unchanged) as special availability rows in live Supabase. Verified on the live calendar.
 **In Progress:** Nothing.
 **Needs User Action Next:** None.
 **Recommended Next Prompt:** Continue with the next requested SMBLENDS change.

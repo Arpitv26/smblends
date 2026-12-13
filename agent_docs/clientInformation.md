@@ -27,6 +27,12 @@ School-year hours from Wednesday, September 9, 2026:
 
 Weekdays before September 9, 2026 keep the summer 9:00 AM – 9:00 PM window.
 
+Winter break (Friday, December 18, 2026 – Saturday, January 2, 2027):
+
+- **Monday – Saturday:** 11:00 AM – 9:00 PM (includes Dec 24, Dec 25, Dec 31, and Jan 1)
+- **Sunday:** unchanged at 3:00 PM – 9:00 PM
+- Regular school-year hours resume Monday, January 4, 2027.
+
 ### Booking Rules
 
 - **Appointment Slot Length:** 60 minutes

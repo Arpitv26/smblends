@@ -147,6 +147,7 @@ Apply the SQL migrations in `supabase/migrations` in chronological order:
 20260717070000_split_beard_add_ons.sql
 20260831190000_school_year_weekly_availability.sql
 20261004160000_add_goatee_add_on.sql
+20261213150000_winter_break_hours.sql
 ```
 
 The confirmed booking unique-slot migration creates a partial unique index for confirmed bookings only, so cancelled bookings do not keep slots blocked.
@@ -155,6 +156,7 @@ The booking cancel token migration adds private per-booking cancellation tokens 
 The expanded weekly availability migration changes regular hours to 9:00 AM-9:00 PM Monday-Saturday while preserving Sunday at 3:00 PM-9:00 PM and leaving daily 9:00 PM-midnight after-hours rows unchanged.
 The school-year weekly availability migration changes Monday-Friday standard hours to 4:00 PM-9:00 PM from 2026-09-09, keeps Saturday at 9:00 AM-9:00 PM and Sunday at 3:00 PM-9:00 PM, leaves after-hours unchanged, and preserves summer weekday hours on weekdays before 2026-09-09.
 The Goatee add-on migration allows new bookings to store `Goatee` while keeping Beard Fade, Beard Line-up, the old combined beard label, and Design valid for existing rows.
+The winter break hours migration adds 11:00 AM-9:00 PM special availability for every non-Sunday from 2026-12-18 through 2027-01-02. Sundays keep the regular 3:00 PM-9:00 PM hours.
 
 ### Run Locally
 
