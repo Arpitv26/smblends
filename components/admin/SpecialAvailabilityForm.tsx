@@ -5,6 +5,7 @@ import { CalendarPlus } from "lucide-react";
 import { useRouter } from "next/navigation";
 
 type SpecialAvailabilityFormProps = {
+  existingHoursByDate: Record<string, string[]>;
   initialDate: string;
 };
 
@@ -33,6 +34,7 @@ function readErrorMessage(payload: unknown): string | null {
 }
 
 export function SpecialAvailabilityForm({
+  existingHoursByDate,
   initialDate
 }: SpecialAvailabilityFormProps): JSX.Element {
   const router = useRouter();
@@ -40,10 +42,18 @@ export function SpecialAvailabilityForm({
   const [startTime, setStartTime] = useState<string>("09:00");
   const [endTime, setEndTime] = useState<string>("12:00");
   const [label, setLabel] = useState<string>("");
+  const [replaceExisting, setReplaceExisting] = useState<boolean>(true);
   const [submissionState, setSubmissionState] = useState<SubmissionState>({
     errorMessage: null,
     status: "idle"
   });
+  const existingHours = existingHoursByDate[date] ?? [];
+  const hasExistingHours = existingHours.length > 0;
+
+  function changeDate(nextDate: string): void {
+    setDate(nextDate);
+    setReplaceExisting(true);
+  }
 
   async function submitSpecialAvailability(
     event: FormEvent<HTMLFormElement>
@@ -60,6 +70,7 @@ export function SpecialAvailabilityForm({
           date,
           endTime,
           label,
+          replaceExisting: hasExistingHours && replaceExisting,
           slotMinutes: 60,
           startTime
         }),
@@ -78,10 +89,12 @@ export function SpecialAvailabilityForm({
             "Unable to add special availability right now.",
           status: "error"
         });
+        router.refresh();
         return;
       }
 
       setLabel("");
+      setReplaceExisting(true);
       setSubmissionState({
         errorMessage: null,
         status: "idle"
@@ -109,7 +122,7 @@ export function SpecialAvailabilityForm({
         <input
           className="h-12 w-full rounded-2xl border border-white/10 bg-white/5 px-4 text-base text-white outline-none transition focus:border-white/30 focus:ring-2 focus:ring-white/10 disabled:cursor-not-allowed disabled:opacity-50"
           disabled={isSubmitting}
-          onChange={(event) => setDate(event.target.value)}
+          onChange={(event) => changeDate(event.target.value)}
           type="date"
           value={date}
         />
@@ -163,8 +176,36 @@ export function SpecialAvailabilityForm({
         type="submit"
       >
         <CalendarPlus className="size-4" aria-hidden="true" />
-        {isSubmitting ? "Adding..." : "Add"}
+        {isSubmitting
+          ? "Saving..."
+          : hasExistingHours && replaceExisting
+            ? "Replace"
+            : "Add"}
       </button>
+
+      {hasExistingHours ? (
+        <div className="rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm leading-6 text-zinc-300 lg:col-span-5">
+          <p>
+            <span className="font-medium text-white">
+              This date already has:
+            </span>{" "}
+            {existingHours.join(", ")}
+          </p>
+          <label className="mt-2 flex items-start gap-3">
+            <input
+              checked={replaceExisting}
+              className="mt-1 size-4 shrink-0 accent-white"
+              disabled={isSubmitting}
+              onChange={(event) => setReplaceExisting(event.target.checked)}
+              type="checkbox"
+            />
+            <span>
+              Replace them with the new hours. Uncheck to keep them and add
+              another window, for example to split the day.
+            </span>
+          </label>
+        </div>
+      ) : null}
 
       {submissionState.status === "error" ? (
         <p className="text-sm leading-6 text-red-200 lg:col-span-5">

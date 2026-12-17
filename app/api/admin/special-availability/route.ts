@@ -20,6 +20,7 @@ const specialAvailabilitySchema = z.object({
     .string()
     .trim()
     .max(120, "Keep the label under 120 characters."),
+  replaceExisting: z.boolean().default(false),
   slotMinutes: z.number().int().positive().default(60),
   startTime: z
     .string()
@@ -100,6 +101,7 @@ export async function POST(request: Request): Promise<NextResponse> {
     date: parsedPayload.data.date,
     endTime,
     label: normalizeOptionalLabel(parsedPayload.data.label),
+    replaceExisting: parsedPayload.data.replaceExisting,
     slotMinutes: parsedPayload.data.slotMinutes,
     startTime
   });

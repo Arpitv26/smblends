@@ -114,7 +114,15 @@ npm test
 - Public landing page was rebuilt with the provided SMBLENDS logo, real haircut photos, hero slogan, booking CTAs, hamburger admin menu, contact panel, and infinite image marquee
 - Professional GitHub README added with setup, architecture, deployment, status notes, author credit, and All Rights Reserved redistribution terms
 
-### Completed this session (2026-12-13)
+### Completed this session (2026-12-16)
+- Sanchit reported special dates "not changing". Cause: special windows on a date are combined, and the 2026-12-13 `Winter break hours` 11 AM-9 PM rows covered every window he added (Dec 18, 21, 22, 23, 25), so the public calendar never changed.
+- Data fix (approved by the user): deleted the `Winter break hours` rows on 2026-12-18, 12-21, 12-22, 12-23, 12-25 and Sanchit's earlier 2026-12-21 2-9 PM row. Live hours now: Dec 18 11 AM-5 PM, Dec 21 11 AM-5 PM, Dec 22 11 AM-3 PM, Dec 23 11 AM-9 PM, Dec 25 2-9 PM; other break dates keep 11 AM-9 PM.
+- A confirmed 2026-12-18 5:00 PM booking exists past Sanchit's 5 PM close (booked while the 11-9 window was active). It was not touched; Sanchit was told to decide whether to keep it.
+- Code fix: `/admin/special-dates` now lists the chosen date's existing special hours and shows a "Replace them with the new hours" checkbox (checked by default). `POST /api/admin/special-availability` accepts `replaceExisting`; `createSpecialAvailability` inserts the new row first, then deletes the date's other rows. Unchecking keeps them for split days.
+- `/admin/special-dates` list now shows only today and future dates (past rows were 22 of 42 and pushed December below the fold; the old `limit(100)` would eventually have hidden new dates).
+- Verified with tsc, lint, build, a direct Supabase test on a throwaway date (add, split, replace, public slots, admin list, cleanup), and live checks. Deployed to Cloudflare Worker version `af36d41e-5c20-49da-8a05-1c43f1e556e1`.
+
+### Completed session (2026-12-13)
 - Added winter break hours: 11:00 AM-9:00 PM for every non-Sunday from 2026-12-18 through 2027-01-02 (14 dates, including Saturdays, Dec 24/25/31, and Jan 1). Sundays Dec 20, Dec 27, and Jan 3 keep the regular 3:00 PM-9:00 PM weekly hours.
 - Implemented as `special_availability` rows labelled `Winter break hours`, recorded in migration `20261213150000_winter_break_hours.sql` and inserted into live Supabase through the REST API with the service role key. No code change or deploy was needed. Sanchit can toggle or remove any of these dates in `/admin/special-dates`.
 - Weekly `availability` rows, the existing Sat 2026-12-12 special row, blocked 2026-12-11, and bookings were not modified. The one confirmed booking in range (2026-12-18 4:00 PM) still shows as Booked.
@@ -418,8 +426,8 @@ Update this file:
 - before handing work to a new Codex session
 
 ## Session Handoff Block
-**Last Updated:** 2026-12-13
-**Last Finished:** Added winter break hours (11:00 AM-9:00 PM Mon-Sat, 2026-12-18 to 2027-01-02; Sundays unchanged) as special availability rows in live Supabase. Verified on the live calendar.
+**Last Updated:** 2026-12-16
+**Last Finished:** Fixed special dates not changing (overlapping winter break rows), cleaned up Dec 18-25 data, made adding special hours replace a date's existing hours by default, and hid past special dates in admin. Deployed to Worker version `af36d41e-5c20-49da-8a05-1c43f1e556e1`.
 **In Progress:** Nothing.
 **Needs User Action Next:** None.
 **Recommended Next Prompt:** Continue with the next requested SMBLENDS change.

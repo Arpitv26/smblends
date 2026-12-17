@@ -108,6 +108,7 @@ Always enforce these rules:
 7. Same-day bookings are allowed with no cutoff, as long as the slot is still available.
 8. Store the price charged from server-side pricing logic, not from a client-submitted price.
 9. Cancelled and no-show bookings stay stored for history, but only `confirmed` bookings should block public slots or database inserts.
+10. All active `special_availability` rows on a date are combined. When adding special hours by script or migration, skip or replace dates that already have rows, and tell Sanchit his admin entries will replace them. Never leave overlapping windows that make his changes invisible.
 
 ## Smblends Business Rules
 - Standard hours:

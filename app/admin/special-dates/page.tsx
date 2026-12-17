@@ -84,6 +84,23 @@ function groupSpecialAvailabilityByDate(
   }));
 }
 
+function buildExistingHoursByDate(
+  windows: SpecialAvailabilityWindow[]
+): Record<string, string[]> {
+  const hoursByDate: Record<string, string[]> = {};
+
+  for (const window of windows) {
+    const timeLabel = `${formatTime(window.startTime)}-${formatTime(window.endTime)}`;
+
+    hoursByDate[window.date] = [
+      ...(hoursByDate[window.date] ?? []),
+      window.isActive ? timeLabel : `${timeLabel} (off)`
+    ];
+  }
+
+  return hoursByDate;
+}
+
 function SpecialAvailabilityRow({
   window
 }: {
@@ -170,12 +187,18 @@ export default async function AdminSpecialDatesPage(): Promise<JSX.Element> {
 
           <p className="mt-4 rounded-[1.25rem] border border-white/10 bg-white/[0.03] px-4 py-3 text-sm leading-6 text-zinc-300">
             If a date has special hours, public booking uses these windows
-            instead of the normal weekly schedule. To close a whole day, use
-            Blocked dates.
+            instead of the normal weekly schedule. Saving hours for a date
+            that already has special hours replaces them unless you uncheck
+            Replace. To close a whole day, use Blocked dates.
           </p>
 
           <div className="mt-5">
-            <SpecialAvailabilityForm initialDate={getTodayInVancouver()} />
+            <SpecialAvailabilityForm
+              existingHoursByDate={buildExistingHoursByDate(
+                specialAvailability
+              )}
+              initialDate={getTodayInVancouver()}
+            />
           </div>
         </div>
 
@@ -191,7 +214,7 @@ export default async function AdminSpecialDatesPage(): Promise<JSX.Element> {
               </h2>
             </div>
             <p className="text-sm text-zinc-400">
-              Add multiple windows to split a day.
+              Showing today and upcoming dates.
             </p>
           </div>
 

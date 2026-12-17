@@ -1,6 +1,7 @@
 import "server-only";
 
 import { createServiceRoleSupabaseClient } from "@/lib/supabase/server";
+import { getTodayIsoDateInVancouver } from "@/lib/validators/date";
 
 export type SpecialAvailabilityWindow = {
   createdAt: string;
@@ -46,9 +47,10 @@ export async function getSpecialAvailability(): Promise<
   const { data, error } = await supabase
     .from("special_availability")
     .select("id, date, start_time, end_time, slot_minutes, label, is_active, created_at")
+    .gte("date", getTodayIsoDateInVancouver())
     .order("date", { ascending: true })
     .order("start_time", { ascending: true })
-    .limit(100)
+    .limit(200)
     .returns<SpecialAvailabilityRow[]>();
 
   if (error) {

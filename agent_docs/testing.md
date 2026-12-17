@@ -86,6 +86,8 @@ If `npm test` is not set up yet, say so clearly and propose the smallest useful 
 - no-show action updates status
 - availability editor saves correctly
 - special-date availability can add, toggle, and remove one-off schedule windows
+- adding special hours to a date that already has them lists the existing hours; with Replace checked only the new window remains, unchecked keeps both (split day)
+- the special dates list shows only today and future dates
 - blocked dates save correctly
 
 ### 6. Deployment
